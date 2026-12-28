@@ -104,11 +104,11 @@ function wire(n) {
   if (n.type !== 'me') n.el.addEventListener('click', e => { if (moved) { moved = false; e.stopPropagation(); return; } if (n.type === 'project') story(n.id); else { locked = locked === n ? null : n; light(locked || n); hint(n); skill(n.id); } });
 }
 function step(k) {
-  t += .016 * k; const hw = small ? 46 : 54;
+  t += .016 * k; const hw = small ? 50 : 66;
   for (let i = 0; i < nodes.length; i++) { const a = nodes[i];
-    for (let j = i + 1; j < nodes.length; j++) { const b = nodes[j]; let dx = a.x - b.x, dy = (a.y - b.y) * 1.25; const d = Math.hypot(dx, dy) || 1, min = a.type === 'me' ? a.size / 2 + (small ? 62 : 78) : (small ? 88 : 112); if (d < min) { const f = (min - d) / d * .09; dx *= f; dy *= f; a.vx += dx; a.vy += dy; b.vx -= dx; b.vy -= dy; } } }
+    for (let j = i + 1; j < nodes.length; j++) { const b = nodes[j]; let dx = a.x - b.x, dy = (a.y - b.y) * 1.15; const d = Math.hypot(dx, dy) || 1, min = a.type === 'me' ? a.size / 2 + (small ? 78 : 88) : (small ? 92 : 122); if (d < min) { const f = (min - d) / d * .09; dx *= f; dy *= f; a.vx += dx; a.vy += dy; b.vx -= dx; b.vy -= dy; } } }
   for (const [a, b] of edges) { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, f = (d - (a.type === 'me' ? (small ? Math.min(W0 * .33, 220) : 215) : (small ? Math.min(W0 * .36, 230) : 190))) / d * .0007; a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f; }
-  const L = small ? hw : W0 * .46, Rr = W0 - hw, T = 34, B = H0 - (small ? 44 : 104);
+  const L = small ? hw : W0 * .46, Rr = W0 - hw, T = 34, B = H0 - (small ? 56 : 112);
   for (const n of nodes) {
     const g = n.type === 'me' ? .012 : .0001; n.vx += (n0.cxm - n.x) * g; n.vy += (n0.cym - n.y) * g;
     if (!calm) { n.vx += Math.sin(t * .7 + n.ph) * .012; n.vy += Math.cos(t * .6 + n.ph * 1.3) * .012; }
